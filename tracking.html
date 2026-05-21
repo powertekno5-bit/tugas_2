@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tracking DO</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h1>Sistem Informasi Bahan Ajar UT</h1>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="stok.html">Stok</a>
+        <a href="tracking.html">Tracking DO</a>
+    </div>
+</div>
+<div id="trackingApp" class="container">
+
+  <h1>Tracking Delivery Order</h1>
+
+  <div class="card">
+
+    <input v-model="form.nim" placeholder="NIM">
+
+    <input v-model="form.nama" placeholder="Nama">
+
+    <select v-model="form.paket">
+
+      <option value="">
+        Pilih Paket
+      </option>
+
+      <option
+        v-for="p in paket"
+        :value="p.kode">
+
+        {{p.kode}} - {{p.nama}}
+
+      </option>
+
+    </select>
+
+    <input type="date" v-model="form.tanggalKirim">
+
+    <button @click="tambahDO">
+      Tambah DO
+    </button>
+
+  </div>
+
+  <!-- DETAIL PAKET -->
+
+  <div
+    class="card"
+    v-if="selectedPaket">
+
+    <h3>Isi Paket</h3>
+
+    <ul>
+      <li
+        v-for="i in selectedPaket.isi">
+
+        {{i}}
+
+      </li>
+    </ul>
+
+    <p>Total Harga:
+      {{selectedPaket.harga}}
+    </p>
+
+  </div>
+
+  <div
+  class="card"
+  v-if="selectedTracking">
+
+  <h3>Tracking Pengiriman</h3>
+
+  <ul>
+    <li
+      v-for="item in selectedTracking.perjalanan">
+
+      {{item.waktu}} -
+      {{item.keterangan}}
+
+    </li>
+  </ul>
+
+</div>
+
+  <!-- LIST -->
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>No DO</th>
+        <th>NIM</th>
+        <th>Nama</th>
+        <th>Paket</th>
+        <th>Tanggal</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr
+        v-for="(item,kode) in tracking"
+        :key="kode">
+
+        <td>{{kode}}</td>
+        <td>{{item.nim}}</td>
+        <td>{{item.nama}}</td>
+        <td>{{item.paket}}</td>
+        <td>{{item.tanggalKirim}}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<script src="js/dataBahanAjar.js"></script>
+<script src="js/tracking-app.js"></script>
+
+<footer class="footer">
+  <p>
+    Sistem Informasi Bahan Ajar UT © 2026
+  </p>
+
+  <small>
+    Dibuat menggunakan Vue.js
+  </small>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Stok Bahan Ajar</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="navbar">
+    <h1>Sistem Informasi Bahan Ajar UT</h1>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="stok.html">Stok</a>
+        <a href="tracking.html">Tracking DO</a>
+    </div>
+</div>
+<div id="app" class="container">
+
+  <h1>Stok Bahan Ajar</h1>
+
+  <!-- FILTER -->
+
+  <select v-model="filterUpbjj">
+    <option value="">Semua UPBJJ</option>
+
+    <option
+      v-for="u in upbjjList"
+      :key="u"
+      :value="u">
+
+      {{u}}
+
+    </option>
+  </select>
+
+  <select v-model="filterKategori">
+
+    <option value="">Semua Kategori</option>
+
+    <option
+      v-for="k in kategoriList"
+      :key="k"
+      :value="k">
+
+      {{k}}
+
+    </option>
+
+  </select>
+
+  <select v-model="sortBy">
+    <option value="">Sort</option>
+    <option value="judul">Judul</option>
+    <option value="qty">Stok</option>
+    <option value="harga">Harga</option>
+  </select>
+
+  <label>
+    <input type="checkbox" v-model="reorderOnly">
+    Reorder
+  </label>
+
+  <button @click="resetFilter">Reset</button>
+<div class="stats">
+
+    <div class="stat-card">
+        <h2>Total Buku</h2>
+        <p>{{ stok.length }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Stok Menipis</h2>
+        <p>
+            {{ stok.filter(s => s.qty < s.safety).length }}
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Stok Kosong</h2>
+        <p>
+            {{ stok.filter(s => s.qty == 0).length }}
+        </p>
+    </div>
+
+</div>
+  <!-- TABLE -->
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Judul</th>
+        <th>Kategori</th>
+        <th>UPBJJ</th>
+        <th>Lokasi Rak</th>
+        <th>Qty</th>
+        <th>Safety</th>
+        <th>Status</th>
+        <th>Catatan</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr v-for="item in filteredStok" :key="item.kode">
+
+        <td>{{item.kode}}</td>
+        <td>{{item.judul}}</td>
+        <td>{{item.kategori}}</td>
+        <td>{{item.upbjj}}</td>
+        <td>{{item.lokasiRak}}</td>
+        <td>{{item.qty}}</td>
+        <td>{{item.safety}}</td>
+
+        <td>
+
+          <span
+            v-if="item.qty == 0"
+            class="kosong">
+
+            Kosong
+
+          </span>
+
+          <span
+            v-else-if="item.qty < item.safety"
+            class="menipis">
+
+            Menipis
+
+          </span>
+
+          <span
+            v-else
+            class="aman">
+
+            Aman
+
+          </span>
+
+        </td>
+
+        <td v-html="item.catatanHTML"></td>
+        <td>
+
+  <button @click="editData(item)">
+    Edit
+  </button>
+
+</td>
+
+      </tr>
+
+    </tbody>
+  </table>
+
+  <!-- FORM -->
+
+  <div class="card">
+
+  <h2>Tambah Data</h2>
+
+  <div class="form-grid">
+
+    <input v-model="form.kode" placeholder="Kode">
+
+    <input v-model="form.judul" placeholder="Judul">
+
+    <input v-model.number="form.qty" placeholder="Qty">
+
+    <input v-model.number="form.safety" placeholder="Safety">
+
+  </div>
+
+  <button @click="simpanData">
+
+  {{ form.index !== null
+      ? 'Update Data'
+      : 'Tambah Data' }}
+
+</button>
+
+</div>
+
+</div>
+
+<script src="js/dataBahanAjar.js"></script>
+<script src="js/stok-app.js"></script>
+
+<footer class="footer">
+  <p>
+    Sistem Informasi Bahan Ajar UT © 2026
+  </p>
+
+  <small>
+    Dibuat menggunakan Vue.js
+  </small>
+</footer>
+
+</body>
+</html>
